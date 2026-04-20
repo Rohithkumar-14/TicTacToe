@@ -1,20 +1,25 @@
-static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3; // Returns 0, 1, or 2 (Computer friendly)
-    }
-
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3; // Returns 0, 1, or 2 (Computer friendly)
-    }
+public class TicTacToe {
+    
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
 
     public static void main(String[] args) {
-        int slot = 7;
-        int r = getRowFromSlot(slot);
-        int c = getColFromSlot(slot);
-
-        // For the computer:
-        // board[r][c] = 'X'; <--- This works perfectly!
-
-        // For the human:
-        System.out.println("Human-friendly Row: " + (r + 1)); 
-        System.out.println("Human-friendly Column: " + (c + 1));
+        // Testing Row 1, Col 1 (The center of the board)
+        System.out.println("Is move (1,1) valid? " + isValidMove(1, 1));
     }
+
+    
+    static boolean isValidMove(int row, int col) {
+        
+        if (row >= 0 && row <= 2 && col >= 0 && col <= 2) {
+            
+            return board[row][col] == '-';
+        }
+        
+        
+        return false;
+    }
+}
