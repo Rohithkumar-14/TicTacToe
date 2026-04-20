@@ -1,23 +1,20 @@
-import java.util.Scanner;
+static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3; // Returns 0, 1, or 2 (Computer friendly)
+    }
 
-public class TicTacToe {
-    
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3; // Returns 0, 1, or 2 (Computer friendly)
+    }
+
     public static void main(String[] args) {
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
-    }
+        int slot = 7;
+        int r = getRowFromSlot(slot);
+        int c = getColFromSlot(slot);
 
-    static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
-        while (true) {
-            System.out.print("Enter a slot (1-9): ");
-            int slot = scanner.nextInt();
-            
-            if (slot >= 1 && slot <= 9) {
-                return slot; // Exit the loop and return the value
-            } else {
-                System.out.println("Invalid Slot! Please enter a number between 1 and 9.");
-            }
-        }
+        // For the computer:
+        // board[r][c] = 'X'; <--- This works perfectly!
+
+        // For the human:
+        System.out.println("Human-friendly Row: " + (r + 1)); 
+        System.out.println("Human-friendly Column: " + (c + 1));
     }
-}
