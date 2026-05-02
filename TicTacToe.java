@@ -2,37 +2,25 @@ public class TicTacToe {
     static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
-        // Test: Fill the top row with 'X'
-        board[0][0] = 'X'; board[0][1] = 'X'; board[0][2] = 'X';
-        System.out.println("Has 'X' won? " + hasWon('X'));
+        // Test: Fill board manually to simulate a draw
+        // (Assuming all spots are filled with something other than '-')
+        System.out.println("Is the game a draw? " + isDraw());
     }
 
     /**
-     * UC9: Checks all possible winning patterns for the given symbol.
+     * UC10: Traverses the board to check for any remaining empty cells.
+     * @return true if board is full (Draw), false if empty cells exist.
      */
-    static boolean hasWon(char symbol) {
-        // 1. Check Rows and Columns using a loop
-        for (int i = 0; i < 3; i++) {
-            // Horizontal check
-            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) {
-                return true;
-            }
-            // Vertical check
-            if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol) {
-                return true;
+    static boolean isDraw() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                // If we find an empty cell, it's NOT a draw yet
+                if (board[r][c] == '-') {
+                    return false;
+                }
             }
         }
-
-        // 2. Check Diagonals
-        // Main diagonal (top-left to bottom-right)
-        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
-            return true;
-        }
-        // Anti-diagonal (top-right to bottom-left)
-        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) {
-            return true;
-        }
-
-        return false;
+        // If we checked every cell and found no '-', it's a draw
+        return true;
     }
 }
