@@ -1,31 +1,39 @@
-import java.util.Scanner;
+import java.util.Random;
 
-/**
- * TicTacToe
- * UC6 updates the game state by placing the player's symbol.
- */
 public class TicTacToe {
-
-    // Initialize 3x3 board with hyphens
     static char[][] board = {
         {'-', '-', '-'},
         {'-', '-', '-'},
         {'-', '-', '-'}
     };
+    static char computerSymbol = 'O';
 
     public static void main(String[] args) {
-        // Example: Place 'X' at Row 0, Col 0
-        System.out.println("Placing 'X' at (0,0)...");
-        placeMove(0, 0, 'X');
-        
-        // Print the cell to verify
-        System.out.println("Board at [0][0] now contains: " + board[0][0]);
+        computerMove();
     }
 
     /**
-     * Updates the board array at the specific coordinates.
+     * UC7: Generates random slot values until a valid move is found,
+     * then places the computer symbol on the board.
      */
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+    static void computerMove() {
+        Random random = new Random();
+        boolean moved = false;
+
+        while (!moved) {
+            // Generate random slot 1-9
+            int slot = random.nextInt(9) + 1;
+            
+            // Reuse UC4 logic to get indices
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
+
+            // Reuse UC5/UC6 logic
+            if (board[row][col] == '-') {
+                board[row][col] = computerSymbol;
+                System.out.println("Computer placed " + computerSymbol + " at slot " + slot);
+                moved = true; // Exit the loop
+            }
+        }
     }
 }
